@@ -3,13 +3,13 @@ package com.cinema.movie_service.model;
 import jakarta.persistence.*;
 import lombok.*;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 
 @Entity
 @Table(name = "movies")
+@Getter @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-@Getter @Setter
 public class Movie {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -26,7 +26,7 @@ public class Movie {
 
     private String genre;
     private String language;
-    private LocalDateTime releaseDate;
+    private LocalDate releaseDate;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
