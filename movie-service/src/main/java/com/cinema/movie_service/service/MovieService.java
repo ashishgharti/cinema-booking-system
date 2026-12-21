@@ -2,6 +2,8 @@ package com.cinema.movie_service.service;
 
 import com.cinema.movie_service.dto.MovieRequestDTO;
 import com.cinema.movie_service.dto.MovieResponseDTO;
+import com.cinema.movie_service.dto.MovieStatusRequestDTO;
+import com.cinema.movie_service.exception.InvalidStatusTransitionException;
 import com.cinema.movie_service.exception.ResourceNotFoundException;
 import com.cinema.movie_service.model.Movie;
 import com.cinema.movie_service.model.MovieStatus;
@@ -44,6 +46,15 @@ public class MovieService {
         return toResponse(movieRepository.save(movie));
     }
 
+    @Transactional
+    public MovieResponseDTO updateStatus(Long id,MovieStatus newStatus){
+        Movie movie=findOrThrow(id);
+        if (!movie.getStatus().canTransitionTo(newStatus)){
+            throw new InvalidStatusTransitionException("Cannot change status from " + movie.getStatus() + " to " + newStatus);
+        }
+        movie.setStatus(newStatus);
+        return toResponse(movieRepository.save(movie));
+    }
     @Transactional
     public void delete(Long id){
         movieRepository.delete(findOrThrow(id));
